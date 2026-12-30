@@ -19,7 +19,7 @@ export default function Contact({
   useEffect(() => {
     if (preview || reveal) return;
     // Keep the form accessible if the external map is slow or blocked.
-    const timer = window.setTimeout(() => setReveal(true), 950);
+    const timer = window.setTimeout(() => setReveal(true), 180);
     return () => window.clearTimeout(timer);
   }, [preview, reveal]);
   const upload = useRef<HTMLInputElement>(null);

@@ -2,7 +2,7 @@
   --top: max(7.2vw, calc(var(--bar-top) + var(--circle) + 20px));
   --map-width: 47.2vw;
   --gap: 11.5vw;
-  --reveal: 950ms cubic-bezier(0.72, 0, 0.14, 1);
+  --reveal: 740ms cubic-bezier(0.52, 0, 0.18, 1);
   display: grid;
   grid-template-columns: var(--map-width) minmax(0, 1fr);
   gap: var(--gap);
