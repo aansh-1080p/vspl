@@ -2,14 +2,10 @@
 
 import { useRef, useState, useEffect } from "react";
 import {
-  motion,
   animate,
-  useSpring,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
-  useTransform,
-  type MotionValue,
 } from "framer-motion";
 import Hero, { CompanyName, useIntro } from "./Hero";
 import Navigation from "./Navigation";
@@ -18,27 +14,18 @@ import { useSequence } from "./useSequence";
 const chapters = [0, 0.42, 0.96];
 
 function Story({
-  progress,
-  range,
-  values,
+  active,
   className,
   children,
 }: {
-  progress: MotionValue<number>;
-  range: number[];
-  values: number[];
+  active: boolean;
   className: string;
   children: React.ReactNode;
 }) {
-  const opacity = useTransform(progress, range, values);
-  const y = useTransform(opacity, [0, 1], [18, 0]);
-  const visibility = useTransform(opacity, (v) =>
-    v <= 0.001 ? "hidden" : "visible",
-  );
   return (
-    <motion.div className={className} style={{ opacity, y, visibility }}>
+    <div className={className + " mixer-caption"} data-active={active} aria-hidden={!active}>
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -50,19 +37,11 @@ export default function MixerScroll({
   const { opening, finish } = useIntro();
   const container = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const { scrollYProgress: rawProgress } = useScroll({
+  const { scrollYProgress: progress } = useScroll({
     target: container,
     offset: ["start start", "end end"],
   });
-  const eased = useSpring(rawProgress, {
-    stiffness: 850,
-    damping: 54,
-    mass: 0.8,
-    restDelta: 0.00005,
-    restSpeed: 0.0005,
-  });
   const reduced = useReducedMotion();
-  const progress = reduced ? rawProgress : eased;
   const { status, retry } = useSequence(canvas, progress);
   const [chapter, setChapter] = useState(0);
   const ready = status === "ready";
@@ -119,7 +98,6 @@ export default function MixerScroll({
       onHome={() => {
         navigation.current?.stop();
         window.scrollTo(0, 0);
-        eased.jump(0);
       }}
     >
       <section
@@ -154,17 +132,13 @@ export default function MixerScroll({
               aria-hidden="true"
             />
             <Story
-              progress={progress}
-              range={[0.05, 0.192]}
-              values={[1, 0]}
+              active={chapter === 0}
               className="headline"
             >
               <CompanyName />
             </Story>
             <Story
-              progress={progress}
-              range={[0.208, 0.3, 0.483, 0.6]}
-              values={[0, 1, 1, 0]}
+              active={chapter === 1}
               className="feature left"
             >
               <p className="kicker micro">Silvassa, India</p>
@@ -178,9 +152,7 @@ export default function MixerScroll({
               </p>
             </Story>
             <Story
-              progress={progress}
-              range={[0.658, 0.783]}
-              values={[0, 1]}
+              active={chapter === 2}
               className="feature right"
             >
               <p className="kicker micro">Sintered bronze</p>
