@@ -4,6 +4,7 @@ import { useLayoutEffect, useState, type RefObject } from "react";
 import { type MotionValue, transform } from "framer-motion";
 
 const COUNT = 240;
+const PACK_SIZE = 30;
 // The navigation preview and the live canvas share the same decoded opening frame.
 let poster: ImageBitmap | undefined;
 let sequence: Blob[] | undefined;
@@ -111,7 +112,6 @@ export function useSequence(
     const controller = new AbortController();
     const { signal } = controller;
     const files: Blob[] = sequence ?? [];
-    let next = 1;
     let loaded = false;
     let painted = false;
     let cleanup = () => {};
@@ -123,12 +123,21 @@ export function useSequence(
       setStatus("failed");
     }
 
-    async function worker() {
-      while (!signal.aborted && next < COUNT) {
-        const i = next++;
-        const response = await fetch(source(i), { signal });
-        if (!response.ok) throw new Error("Missing frame " + (i + 1));
-        files[i] = await response.blob();
+    async function loadPack(start: number) {
+      const response = await fetch("/frames/packs/" + start + ".bin", { signal });
+      if (!response.ok) throw new Error("Missing frame pack " + start);
+      const buffer = await response.arrayBuffer();
+      const sizes = new DataView(buffer);
+      let cursor = 0;
+      for (let index = start; index < Math.min(start + PACK_SIZE, COUNT); index++) {
+        const size = sizes.getUint32(cursor, true);
+        cursor += 4;
+        if (!size || cursor + size > buffer.byteLength)
+          throw new Error("Invalid frame pack " + start);
+        files[index] = new Blob([new Uint8Array(buffer, cursor, size)], {
+          type: "image/webp",
+        });
+        cursor += size;
       }
     }
 
@@ -232,8 +241,9 @@ export function useSequence(
       const schedule = activate(context);
       if (firstFrameOnly || loaded) return;
       await Promise.all([
-        ...Array.from({ length: 6 }, worker),
-        document.fonts.ready,
+        ...Array.from({ length: Math.ceil((COUNT - 1) / PACK_SIZE) }, (_, i) =>
+          loadPack(1 + i * PACK_SIZE),
+        ),
       ]);
       if (signal.aborted) return;
       sequence = files;

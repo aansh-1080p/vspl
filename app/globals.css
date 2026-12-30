@@ -305,18 +305,12 @@ footer.chrome {
 
 /* Native cursor images follow the pointer independently of animation frames. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
-  body {
-    cursor:
-      url("/cursor.svg") 8 8,
-      auto;
-  }
-  body :is(a[href], button:enabled, input[type="file"], select) {
-    cursor:
-      url("/cursor-link.svg") 11 11,
-      pointer;
+  body,
+  body * {
+    cursor: url("/cursor.png") 8 8, auto !important;
   }
   body :is(input:not([type="file"]), textarea, [contenteditable="true"]) {
-    cursor: text;
+    cursor: text !important;
   }
 }
 :focus-visible {
