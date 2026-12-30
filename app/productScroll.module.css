@@ -1,0 +1,95 @@
+.section {
+  background: #fcfcfc;
+  color: #101010;
+  padding-inline: var(--edge);
+}
+.introduction {
+  border-top: 1px solid #bbb;
+  padding-top: clamp(26px, 2.45vw, 65px);
+}
+.stage {
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  --card-width: min(24vw, 41svh);
+  --gutter: clamp(18px, 2.25vw, 56px);
+  --bottom: max(4svh, env(safe-area-inset-bottom));
+}
+.wheel {
+  position: absolute;
+  inset: 5% calc(var(--card-width) + var(--gutter)) 5% var(--gutter);
+}
+.wheel ol {
+  position: relative;
+  height: 100%;
+  overflow: clip;
+}
+.wheel li {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: min(4.35vw, 8svh);
+  font-weight: 560;
+  letter-spacing: -0.062em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.preview {
+  position: absolute;
+  right: var(--gutter);
+  bottom: var(--bottom);
+  width: var(--card-width);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: end;
+  gap: clamp(12px, 1.2vw, 24px);
+}
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4/3;
+  border-radius: clamp(8px, 0.85vw, 16px);
+  overflow: hidden;
+  isolation: isolate;
+  background: #111;
+}
+.photo,
+.photo div {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.photo div {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #302b28, #0c0c0c 85%);
+}
+.photo svg {
+  width: 86%;
+  height: 86%;
+}
+@media (max-width: 760px) and (orientation: portrait), (max-aspect-ratio: 4/5) {
+  .stage {
+    --card-width: min(62vw, 40svh);
+  }
+  .wheel {
+    inset: 8% var(--gutter)
+      calc(var(--bottom) + var(--card-width) * 0.75 + 65px);
+  }
+  .wheel li {
+    font-size: min(6.4vw, 4.2svh);
+  }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .stage {
+    --card-width: min(26vw, 45svh);
+  }
+  .stage {
+    --rail-inset: 17svh 4svh;
+  }
+  .wheel li {
+    font-size: min(4vw, 7.6svh);
+  }
+}

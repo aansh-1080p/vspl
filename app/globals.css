@@ -1,0 +1,344 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --red: #f03c02;
+  --link-tile: #ed671d;
+  --link-arrow: url("/link-arrow.svg") center / contain no-repeat;
+  --link-motion: 420ms cubic-bezier(0.65, 0, 0.18, 1);
+  --pad: 4.2vw;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: rgb(255 255 255 / 0.91);
+  font-family: "Inter Variable", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+html:has(.opening, .loader) {
+  overflow: hidden;
+}
+button {
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s;
+}
+button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 6px;
+}
+.loader {
+  bottom: 4.2vh;
+  left: 50%;
+  translate: -50% 0;
+  min-height: 44px;
+  text-align: center;
+}
+.stage:has(.loader) .scroll {
+  visibility: hidden;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #fff2;
+  border-top-color: var(--red);
+  border-radius: 50%;
+}
+.hero-content canvas {
+  mask-image:
+    linear-gradient(to right, transparent, black 12%, black 88%, transparent),
+    linear-gradient(
+      to right,
+      transparent var(--x-inset),
+      black calc(var(--x-inset) + var(--fw) * var(--edge)),
+      black calc(var(--x-inset) + var(--fw) * (1 - var(--edge))),
+      transparent calc(var(--x-inset) + var(--fw))
+    ),
+    linear-gradient(
+      transparent var(--y-inset),
+      black calc(var(--y-inset) + var(--fh) * (0.08 + 0.075 * var(--fade))),
+      black calc(var(--y-inset) + var(--fh) * (0.96 - 0.08 * var(--fade))),
+      transparent calc(var(--y-inset) + var(--fh))
+    );
+  mask-composite: intersect, intersect;
+}
+.stage {
+  background: radial-gradient(
+    ellipse at 50% 49%,
+    #211d16 0,
+    #0b0a08 45%,
+    var(--bg) 74%
+  );
+}
+.chrome {
+  position: absolute;
+  z-index: 4;
+  inset-inline: var(--pad);
+  display: grid;
+  place-items: center;
+}
+.scroll {
+  display: flex;
+  align-items: center;
+}
+.headline {
+  position: absolute;
+  inset-inline: var(--pad);
+  top: 48%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.headline svg {
+  width: 100%;
+  font:
+    158px Anton,
+    sans-serif;
+  fill: currentColor;
+  letter-spacing: -0.026em;
+}
+.mobile-title {
+  display: none;
+}
+.micro {
+  text-transform: uppercase;
+  font-weight: 550;
+  font-size: clamp(10px, 0.76vw, 13px);
+  letter-spacing: 0.15em;
+}
+.feature {
+  position: absolute;
+  top: 49%;
+  translate: 0 -50%;
+  width: 26vw;
+  pointer-events: none;
+}
+.left {
+  left: 5%;
+}
+.right {
+  right: 5%;
+  text-align: right;
+}
+.kicker {
+  color: var(--red);
+  margin-bottom: 22px;
+}
+h1,
+h2,
+.mobile-title {
+  font-family: Anton, sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: min(6.7vw, 12vh);
+  letter-spacing: -0.025em;
+  line-height: 1.01;
+}
+.feature p:last-child {
+  color: #fff9;
+  font-size: clamp(15px, 1.22vw, 22px);
+  line-height: 1.54;
+  max-width: 31ch;
+  margin-top: 26px;
+  letter-spacing: -0.02em;
+}
+.right p:last-child {
+  margin-left: auto;
+}
+footer.chrome {
+  bottom: 4.2vh;
+}
+.scroll {
+  gap: 14px;
+  color: #fffc;
+  padding: 10px 0;
+}
+.arrow {
+  color: var(--red);
+  transition: transform 0.3s;
+}
+.scroll:hover {
+  color: white;
+}
+@media (max-aspect-ratio: 19/20), (max-width: 740px) and (min-height: 531px) {
+  :root {
+    --pad: 5vw;
+  }
+
+  .headline svg {
+    display: none;
+  }
+  .scroll span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .headline,
+  .feature {
+    top: 24%;
+    text-align: center;
+    translate: 0 -50%;
+    width: 94%;
+    left: 3%;
+  }
+  .mobile-title {
+    display: block;
+
+    font-size: min(11.5vw, 7vh);
+  }
+  .feature h2 {
+    font-size: min(11vw, 6.4vh);
+  }
+  .feature br {
+    display: none;
+  }
+  .feature p:last-child {
+    font-size: 14px;
+    max-width: 36ch;
+    margin: 12px auto 0;
+  }
+  .kicker {
+    margin-bottom: 9px;
+  }
+  .scroll {
+    border: 1px solid #fff3;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+  }
+  footer.chrome {
+    bottom: 6svh;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  footer.chrome {
+    bottom: 1vh;
+  }
+  .headline svg {
+    display: block;
+  }
+  .headline {
+    top: 48%;
+  }
+  .mobile-title {
+    display: none;
+  }
+  .feature {
+    width: 28vw;
+    top: 50%;
+  }
+  .right {
+    left: auto;
+    right: 4%;
+    text-align: right;
+  }
+  .left {
+    left: 4%;
+    text-align: left;
+  }
+  .feature h2 {
+    font-size: 9vh;
+  }
+  .feature p:last-child {
+    font-size: 12px;
+    margin-top: 10px;
+  }
+}
+@media (max-aspect-ratio: 19/20) {
+  .stage,
+  .stage canvas {
+    height: 100dvh;
+  }
+  .stage {
+    background: radial-gradient(
+      ellipse at 50% 57%,
+      #29261c 0,
+      #191711 35%,
+      var(--bg) 65%
+    );
+  }
+  .feature {
+    top: 23%;
+  }
+}
+@media (max-width: 740px) and (orientation: landscape) {
+  .micro {
+    font-size: 9px;
+  }
+
+  .feature h2 {
+    font-size: 6vw;
+  }
+  .kicker {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .feature p:last-child {
+    max-width: 32ch;
+    font-size: 13px;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  .feature {
+    top: 25%;
+  }
+  .feature h2 {
+    font-size: 5vh;
+  }
+  .feature p:last-child {
+    margin-top: 6px;
+  }
+  .kicker {
+    margin-bottom: 5px;
+  }
+  footer.chrome {
+    bottom: 2.5vh;
+  }
+}
+
+/* Native cursor images follow the pointer independently of animation frames. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  body {
+    cursor:
+      url("/cursor.svg") 8 8,
+      auto;
+  }
+  body :is(a[href], button:enabled, input[type="file"], select) {
+    cursor:
+      url("/cursor-link.svg") 11 11,
+      pointer;
+  }
+  body :is(input:not([type="file"]), textarea, [contenteditable="true"]) {
+    cursor: text;
+  }
+}
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+::selection {
+  background: #ff5d25;
+  color: #0b0b0b;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#range:target) {
+    scroll-behavior: smooth;
+  }
+}
+
+.testing-note {
+  font-size: max(0.5em, 8px);
+  margin-inline-start: 0.65em;
+  vertical-align: middle;
+  color: #666;
+  letter-spacing: 0;
+  white-space: nowrap;
+  font-weight: 450;
+}

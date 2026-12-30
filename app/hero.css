@@ -1,0 +1,289 @@
+/* The visible oval in the 274 × 140 transparent logo is 230 × 98. */
+.vspl-logo {
+  position: relative;
+  display: block;
+  width: clamp(86px, 7.7vw, 138px);
+  aspect-ratio: 230 / 98;
+  background: #080808;
+  border-radius: 50%;
+}
+.vspl-logo img,
+.letters {
+  position: absolute;
+  width: 119.13%;
+  max-width: none;
+  height: 142.857%;
+  top: -22.45%;
+  left: -10.435%;
+}
+
+.repeat-intro,
+.hero {
+  --mark: clamp(148px, 13vw, 236px);
+  --rx: calc(var(--mark) / 2);
+  --ry: calc(var(--mark) * 49 / 230);
+  /* Both radii scale together until all four corners fall inside the oval. */
+  --full: hypot(51vw, 120dvh);
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 100vh;
+  height: 100dvh;
+  background: #050505;
+  overflow: hidden;
+}
+.aperture,
+.hero-content {
+  position: absolute;
+  inset: 0;
+}
+.aperture {
+  background: #fc5419;
+  --rim: 0px;
+}
+.hero-content {
+  --rim: 1.5px;
+}
+/* Logo, knockout, then the expanding aperture. No stretching of the mark. */
+.opening-mark {
+  width: var(--mark);
+  aspect-ratio: 230/98;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: arrive 0.62s cubic-bezier(0.18, 0.8, 0.2, 1) both;
+}
+.opening-mark .vspl-logo {
+  width: 100%;
+  overflow: hidden;
+  animation: hollow 0.35s 1.42s ease-in-out both;
+}
+.opening-mark .vspl-logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  animation: lettering 0.54s 0.42s cubic-bezier(0.55, 0, 0.18, 1) both;
+}
+.letters {
+  background: white;
+  mask-image: linear-gradient(white, white), url("/vspl.png");
+  mask-size: 100% 100%;
+  mask-composite: exclude;
+  clip-path: inset(32% 20% 30% 22%);
+  animation: white-type 0.96s 1.42s both;
+}
+
+/* Preserve the original knockout and oval reveal on current-page selections.
+   The fixed mask exposes the existing page without mounting a second copy. */
+@property --opening-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.repeat-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+}
+.repeat-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #111;
+  mask-image: radial-gradient(
+    ellipse var(--opening-radius) calc(var(--opening-radius) * 98 / 230) at
+      center,
+    transparent 99.8%,
+    black 100%
+  );
+  animation: repeat-oval 2.92s both;
+}
+@keyframes repeat-oval {
+  0%,
+  47% {
+    --opening-radius: 0.01px;
+  }
+  58.22% {
+    --opening-radius: var(--rx);
+    animation-timing-function: cubic-bezier(0.69, 0, 0.21, 1);
+  }
+  to {
+    --opening-radius: var(--full);
+  }
+}
+.trace-intro {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--mark);
+  aspect-ratio: 230/98;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+.trace-intro canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: 300%;
+  max-width: none;
+  aspect-ratio: 1;
+}
+.trace-intro .vspl-logo {
+  width: 100%;
+  opacity: 0;
+}
+.opening .aperture {
+  opacity: 0;
+}
+.tracing .trace-intro .vspl-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  animation:
+    stamp 3.29s linear both,
+    expand-mark 2.18s 2.65s var(--iris-ease) both;
+}
+@keyframes trace-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes stamp {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  73%,
+  99.9% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes expand-mark {
+  from {
+    width: var(--mark);
+  }
+  to {
+    width: calc(2 * var(--full));
+  }
+}
+.tracing {
+  --iris-ease: cubic-bezier(0.64, 0, 0.36, 1);
+}
+.tracing .aperture,
+.tracing .hero-content {
+  animation: open-oval 2.18s 2.65s var(--iris-ease) both;
+}
+.tracing .aperture {
+  z-index: 1;
+  animation-name: open-oval, trace-fade;
+  animation-delay: 2.65s, 2.77s;
+  animation-duration: 2.18s, 0.51s;
+}
+.tracing h1 {
+  animation: chrome-in 0.83s 3.72s ease-in-out both;
+}
+.tracing .stage canvas {
+  animation: settle 2.26s 2.82s ease-in-out both;
+}
+.tracing .chrome {
+  animation: chrome-in 0.65s 4.15s both;
+}
+@keyframes arrive {
+  from {
+    transform: scale(0.09);
+    opacity: 0;
+  }
+  36% {
+    opacity: 1;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes lettering {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(101%);
+  }
+}
+@keyframes hollow {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes white-type {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  32%,
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes open-oval {
+  from {
+    clip-path: ellipse(
+      calc(var(--rx) - var(--rim)) calc(var(--ry) - var(--rim)) at center
+    );
+  }
+  to {
+    clip-path: ellipse(
+      calc(var(--full) - var(--rim)) calc(var(--full) * 98 / 230 - var(--rim))
+        at center
+    );
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes chrome-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .vspl-logo {
+    width: 84px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening *,
+  .opening *::after {
+    animation: none !important;
+  }
+  .opening-mark,
+  .trace-intro {
+    display: none;
+  }
+}

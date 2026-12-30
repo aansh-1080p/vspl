@@ -1,0 +1,169 @@
+.footer {
+  border-top: 1px solid #ddd;
+  background: #fcfcfc;
+  color: #151515;
+  padding: clamp(32px, 3vw, 75px) var(--edge) 0;
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr 1fr 1.2fr;
+  gap: 3vw;
+  min-height: clamp(230px, 30svh, 430px);
+  padding-bottom: 60px;
+}
+.brand > a {
+  display: block;
+  width: fit-content;
+}
+.brand :global(.vspl-logo) {
+  width: clamp(82px, 7.5vw, 150px);
+}
+.shortcuts {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.7vw;
+}
+.shortcuts a {
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 2.1vw, 46px);
+  aspect-ratio: 1;
+  background: #151515;
+  color: white;
+  border-radius: 6px;
+  transition:
+    background-color 0.3s,
+    transform 0.42s var(--out);
+}
+.shortcuts svg {
+  width: 57%;
+}
+.shortcuts a:is(:hover, :focus-visible) {
+  background: var(--red);
+  transform: translateY(-3px);
+}
+.column {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.55em;
+  font-size: clamp(14px, 1.12vw, 24px);
+  letter-spacing: -0.035em;
+  line-height: 1.24;
+  color: #444;
+}
+.column h2 {
+  font:
+    500 clamp(10px, 0.75vw, 16px) / 1.1 ui-monospace,
+    monospace;
+  padding: 0.14em 0.38em;
+  border: 1px solid;
+  border-radius: 3px;
+  margin-bottom: 0.75em;
+  color: #111;
+  letter-spacing: 0;
+}
+.column address {
+  font-style: normal;
+  line-height: 1.55;
+}
+.column a {
+  position: relative;
+  transition: color 0.26s;
+}
+.column a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s var(--out);
+}
+.column a:is(:hover, :focus-visible) {
+  color: #111;
+}
+.column a:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85em;
+  border-top: 1px solid #aaa;
+  color: #484848;
+  padding: clamp(16px, 1.65vw, 40px) 0;
+  font-size: clamp(12px, 0.94vw, 18px);
+  letter-spacing: -0.025em;
+}
+.credit span + span {
+  border-left: 1px solid #aaa;
+  padding-left: 0.85em;
+}
+@media (max-width: 850px) {
+  .columns {
+    grid-template-columns: 1fr 1.3fr;
+    gap: 40px 16px;
+  }
+  .shortcuts {
+    margin-top: 22px;
+  }
+}
+@media (max-width: 540px) {
+  .columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 14px;
+    padding-bottom: 42px;
+  }
+  .brand {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .shortcuts {
+    margin: 0;
+  }
+  .shortcuts a {
+    width: 38px;
+  }
+  .column:last-child {
+    grid-column: 1/-1;
+  }
+  .credit {
+    flex-direction: column;
+    gap: 4px;
+  }
+  .credit span + span {
+    border: none;
+    padding: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer a,
+  .column a::after {
+    transition: none;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: translateY(24px);
+    opacity: 0.25;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .columns:not(:focus-within) {
+      animation: arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}

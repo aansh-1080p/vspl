@@ -1,0 +1,33 @@
+.banner {
+  height: 100svh;
+  background:
+    linear-gradient(#0003, #0006),
+    #101010 url("/hd/photos/istockphoto-602323364-612x612.webp") center 40% / cover
+      no-repeat;
+}
+.travel {
+  height: 50%;
+  padding-top: 14svh;
+}
+.banner a {
+  position: sticky;
+  top: 50svh;
+  margin-bottom: calc(-1 * var(--tile) - 8px);
+  transform: translateY(-50%);
+  margin-inline: auto;
+  background: white;
+  color: #111;
+}
+.banner a span::after {
+  filter: invert(1);
+  background-color: #eee;
+}
+@media (prefers-reduced-motion: reduce) {
+  .travel {
+    height: auto;
+    padding-top: 50svh;
+  }
+  .banner a {
+    position: static;
+  }
+}

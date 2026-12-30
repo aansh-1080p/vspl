@@ -1,0 +1,44 @@
+.rail {
+  position: absolute;
+  inset-block: var(--rail-inset, 9svh 4svh);
+  left: var(--rail-edge, 0);
+  width: clamp(17px, 2.1vw, 36px);
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(#919191 0 0) left / 6px 100% no-repeat;
+  mask-image: repeating-linear-gradient(#000 0 1.6px, transparent 1.6px 6px);
+}
+.right {
+  left: auto;
+  right: var(--rail-edge, 0);
+  transform: scaleX(-1);
+}
+/* A pointed silhouette slides beneath the stationary tick mask. */
+.rail div {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.rail div::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: clamp(96px, 17svh, 180px);
+  transform: translateY(-50%);
+  background: linear-gradient(
+    transparent,
+    var(--rail-color, var(--red)) 24% 76%,
+    transparent
+  );
+  clip-path: polygon(
+    0 0,
+    18% 0,
+    35% 29%,
+    55% 42%,
+    100% 50%,
+    55% 58%,
+    35% 71%,
+    18% 100%,
+    0 100%
+  );
+}

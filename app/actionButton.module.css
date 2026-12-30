@@ -1,0 +1,59 @@
+.action {
+  --tile: clamp(30px, 2.22vw, 40px);
+  --travel: calc(var(--tile) + 4px);
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  font:
+    500 clamp(10px, 0.78vw, 16px) / 1.2 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding: 4px var(--travel) 4px 0;
+  overflow: hidden;
+  border-radius: 8px;
+  color: white;
+  background: #151515;
+}
+.action span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: var(--tile);
+  padding-inline: 1.9em;
+  transform: translateX(var(--slide, 0));
+  transition: transform var(--link-motion);
+}
+.action span::before,
+.action span::after {
+  content: "";
+  position: absolute;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 4px;
+  background: white var(--link-arrow);
+}
+.action span::before {
+  right: 100%;
+  background-color: var(--link-tile);
+}
+.action span::after {
+  left: 100%;
+}
+.action:is(:focus-visible, :active) {
+  --slide: var(--travel);
+}
+.action:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .action:hover {
+    --slide: var(--travel);
+  }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .action span {
+    transition: none;
+  }
+}
