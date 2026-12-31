@@ -57,10 +57,9 @@ export default function Products() {
       </div>
       <div className={styles.heading} id="range">
         <h2>Our range</h2>
-        <p>0{products.length} products</p>
       </div>
       <ul className={styles.grid}>
-        {products.map((product, index) => (
+        {products.map((product) => (
           <li key={product.file}>
             <button
               type="button"
@@ -84,7 +83,6 @@ export default function Products() {
               }
             >
               <span className={styles.card}>
-                <span className={styles.index}>0{index + 1}</span>
                 <ProductImage product={product} />
                 <span
                   className={styles.description}

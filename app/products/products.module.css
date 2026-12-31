@@ -31,9 +31,7 @@
 .hero h1 {
   grid-row: 2;
 }
-.hero p,
-.heading p,
-.index {
+.hero p {
   font:
     500 clamp(11px, 0.82vw, 17px) / 1.25 ui-monospace,
     monospace;
@@ -131,15 +129,6 @@
   justify-content: space-between;
   margin: 0 var(--edge);
   scroll-margin-top: 5vw;
-}
-.index {
-  position: absolute;
-  left: 6%;
-  top: 5%;
-  color: #aaa;
-}
-.product[aria-expanded="true"] .index {
-  color: var(--red);
 }
 .grid {
   display: grid;
